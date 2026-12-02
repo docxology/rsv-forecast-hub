@@ -1,0 +1,24 @@
+paper:
+  title: "RSV Forecast Hub Reader Guide"
+  subtitle: "Observations, forecasts, and submission references"
+
+publication:
+  repository_url: "https://github.com/docxology/rsv-forecast-hub"
+  repository_label: "Source fork"
+  transmission_bookends:
+    enabled: false
+
+metadata:
+  language: "en-US"
+
+rendering:
+  include_date: false
+  section_breaks: false
+
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false
