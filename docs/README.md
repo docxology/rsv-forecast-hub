@@ -1,6 +1,6 @@
 # RSV Forecast Hub documentation
 
-- [Reader guide](manuscript/01_reader_guide.md) explains how to find and distinguish aggregate observations, submitted forecasts, model metadata, and hub configuration.
+- [Reader guide and render instructions](manuscript/README.md) explains how to find and distinguish aggregate observations, submitted forecasts, model metadata, and hub configuration.
 - [Repository README](../README.md) covers the forecast challenge, schedule, and public cloud access.
 - [Target data](../target-data/README.md) describes the observation series and its source datasets.
 - [Forecast submissions](../model-output/README.md) and [model registration](../model-metadata/README.md) give the hub's submission and validation instructions.
