@@ -6,6 +6,9 @@ on:
     - cron: "00 13 * * 3" # run every Wednesday at 1:00 PM ET
       timezone: "America/New_York"
 
+permissions:
+  contents: read
+
 jobs:
   update-target-data:
     if: ${{ github.repository_owner == 'CDCgov' }}
@@ -15,21 +18,21 @@ jobs:
     steps:
     - name: "Generate Installation Token"
       id: get_token
-      uses: actions/create-github-app-token@v3
+      uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
       with:
         client-id: ${{ vars.CDCGOV_HUB_BOT_APP_ID }}
         private-key: ${{ secrets.CDCGOV_HUB_BOT_APP_KEY }}
 
     - name: "Checkout Code"
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
     - name: "Set Up hubhelpr"
-      uses: cdcgov/hubhelpr/actions/setup-hubhelpr@v0.2.0
+      uses: cdcgov/hubhelpr/actions/setup-hubhelpr@5bc67a13a37d5bf217c825299daf24c0081906a5 # v0.2.0
       with:
         version: v0.2.0
 
     - name: "Update Target Data"
-      uses: cdcgov/hubhelpr/actions/update-target-data@v0.2.0
+      uses: cdcgov/hubhelpr/actions/update-target-data@5bc67a13a37d5bf217c825299daf24c0081906a5 # v0.2.0
       with:
         disease: "rsv"
         github_token: ${{ steps.get_token.outputs.token }}
