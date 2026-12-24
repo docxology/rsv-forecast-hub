@@ -6,13 +6,31 @@ We will treat this data as the truth data for (eventual) evaluation of the forec
 
 The following columns are included in `time-series.parquet`:
 
-| Column       | Description                                                        |
-|--------------|--------------------------------------------------------------------|
-| `date`       | Date of observation (YYYY-MM-DD)                                   |
-| `location`   | Location code (2 digits FIPS or `"US"` for national data)          |
-| `observation`| Numeric value for the target                                       |
-| `as_of`      | Date the data was retrieved or processed                           |
-| `target`     | Description of the metric (e.g., `"wk inc rsv prop ed visits"`)    |
+| Column            | Description                                                        |
+|-------------------|--------------------------------------------------------------------|
+| `target_end_date` | Date of observation (YYYY-MM-DD)                                   |
+| `location`        | Location code (2 digits FIPS or `"US"` for national data)          |
+| `observation`     | Numeric value for the target                                       |
+| `as_of`           | Date the data was retrieved or processed                           |
+| `target`          | Description of the metric (e.g., `"wk inc rsv prop ed visits"`)    |
+
+`time-series.parquet` keeps every `as_of` version of an observation. The same
+observation key (`target_end_date`, `location`, and `target`) can appear on
+multiple `as_of` dates, so filter to a single `as_of` per key before
+aggregating to avoid double counting. For example, this selects the latest
+available version of each observation:
+
+```sql
+SELECT *
+FROM 'target-data/time-series.parquet' AS t
+WHERE t.as_of = (
+  SELECT MAX(as_of)
+  FROM 'target-data/time-series.parquet' AS latest
+  WHERE latest.target_end_date = t.target_end_date
+    AND latest.location = t.location
+    AND latest.target = t.target
+)
+```
 
 
 
