@@ -240,9 +240,10 @@
               ]
             },
             "target": {
-              "required": null,
+              "required": [
+                "wk inc rsv hosp"
+              ],
               "optional": [
-                "wk inc rsv hosp",
                 "wk inc rsv prop ed visits"
               ]
             }
@@ -276,7 +277,7 @@
                   0.99
                 ]
               },
-              "is_required": false,
+              "is_required": true,
               "value": {
                 "type": "double",
                 "minimum": 0
@@ -289,6 +290,7 @@
                 "min_samples_per_task": 200,
                 "max_samples_per_task": 200,
                 "compound_taskid_set": [
+                  "reference_date",
                   "location",
                   "target"
                 ]
@@ -426,9 +428,10 @@
               ]
             },
             "target": {
-              "required": null,
+              "required": [
+                "wk inc rsv hosp"
+              ],
               "optional": [
-                "wk inc rsv hosp",
                 "wk inc rsv prop ed visits"
               ]
             }
@@ -462,7 +465,7 @@
                   0.99
                 ]
               },
-              "is_required": false,
+              "is_required": true,
               "value": {
                 "type": "double",
                 "minimum": 0
@@ -475,6 +478,7 @@
                 "min_samples_per_task": 200,
                 "max_samples_per_task": 200,
                 "compound_taskid_set": [
+                  "reference_date",
                   "location",
                   "target"
                 ]

@@ -8,6 +8,9 @@ on:
     - cron: "10 19 * * *" # run daily at 7:10 PM ET
       timezone: "America/New_York"
 
+permissions:
+  contents: read
+
 jobs:
   build-deps-cache-on-main:
     if: ${{ github.repository_owner == 'CDCgov' }}
@@ -17,10 +20,10 @@ jobs:
 
     steps:
       - name: "Checkout Code"
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: "Setup R"
-        uses: r-lib/actions/setup-r@v2
+        uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         with:
           install-r: true
           use-public-rspm: true
@@ -31,7 +34,7 @@ jobs:
           sudo apt-get update
 
       - name: "Set Up R Dependencies"
-        uses: r-lib/actions/setup-r-dependencies@v2
+        uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         with:
           packages: |
             any::hubValidations

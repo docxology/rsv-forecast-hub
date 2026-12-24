@@ -14,16 +14,16 @@ jobs:
     runs-on: "ubuntu-latest"
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: "Get model output directory changes"
         id: "model_output_diffs"
-        uses: step-security/changed-files@v47
+        uses: step-security/changed-files@4f22382816c0c1e409ad3ef837abbb6e44e4da99 # v47.0.6
         with:
           path: model-output
           dir_names: "true"
 
-      - uses: hubverse-org/hubverse-actions/validate-submission@main
+      - uses: hubverse-org/hubverse-actions/validate-submission@b7728f6be8c554e4a3088b7008b2c172dc2c840d # v2.0.2
         with:
           summary: true
           skip_submit_window_check: ${{ steps.model_output_diffs.outputs.all_modified_files == 'RSVHub-ensemble' }}
