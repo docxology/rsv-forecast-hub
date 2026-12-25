@@ -7,17 +7,17 @@ This folder contains a set of subdirectories, one for each model, that contains 
 
 All forecasts should be submitted directly to the `model-output` folder (i.e. this current folder). Data in this directory should be added to the repository through [a pull request](https://github.com/CDCgov/rsv-forecast-hub/pulls) so that automatic data validation checks are run.
 
-These instructions provide detail about the [data format](#Data-Formatting) as well as [validation](#Forecast-Validation) that you can do prior to this pull request. In addition, we describe [metadata](https://github.com/hubverse-org/hubTemplate/blob/master/model-metadata/README.md) that each model should provide in the model-metadata folder.
+These instructions provide detail about the [data format](#forecast-submission-formatting) as well as [validation](#forecast-validation) that you can do prior to this pull request. In addition, we describe [metadata](https://github.com/hubverse-org/hubTemplate/blob/master/model-metadata/README.md) that each model should provide in the model-metadata folder.
 
 *Table Of Contents*
 
--   [What Is A Forecast](#What-Is-A-Forecast)
--   [Target Data](#Target-Data)
--   [Data Formatting](#Data-Formatting)
--   [Forecast File Format](#Forecast-File-Format)
--   [Forecast Data Validation](#Forecast-Validation)
--   [Weekly Ensemble Build](#Weekly-Ensemble-Build)
--   [Late Submission Policy](#Late-Submission-Policy)
+-   [What Is A Forecast](#what-is-a-forecast)
+-   [Target Data](#target-data)
+-   [Data Formatting](#forecast-submission-formatting)
+-   [Forecast File Format](#forecast-file-format)
+-   [Forecast Data Validation](#forecast-validation)
+-   [Weekly Ensemble Build](#weekly-ensemble-build)
+-   [Late Submission Policy](#policy-on-late-or-updated-submissions)
 
 ## What Is A Forecast
 
@@ -256,7 +256,7 @@ To ensure proper data formatting, pull requests for new data in
 
 ### Pull request forecast validation
 
-When a pull request is submitted, the data are validated through [Github Actions](https://docs.github.com/en/actions) which runs the tests present in [the hubValidations package](https://github.com/hubverse-org/hubValidations). The intent for these tests are to validate the requirements above. Please [let us know](../../../issues) if you are facing issues while running the tests.
+When a pull request is submitted, the data are validated through [Github Actions](https://docs.github.com/en/actions) which runs the tests present in [the hubValidations package](https://github.com/hubverse-org/hubValidations). The intent for these tests are to validate the requirements above. In addition, every submitted forecast file must include quantile predictions for the mandatory `wk inc rsv hosp` target for each location and forecast horizon it covers; a file that provides only samples (or only emergency department visit forecasts) for a location or horizon is rejected. Please [let us know](../../../issues) if you are facing issues while running the tests.
 
 ### Local forecast validation
 
