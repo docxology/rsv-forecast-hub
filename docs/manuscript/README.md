@@ -3,7 +3,7 @@
 Start with the [authored reader guide](01_reader_guide.md) to locate
 the CDC hub's released aggregate observations, submitted forecasts,
 and model metadata. The guide describes the fork snapshot at
-[5594a071](https://github.com/docxology/rsv-forecast-hub/tree/5594a07190adca793b8518669d0f33f792be0e4e).
+[ef859811aa](https://github.com/docxology/rsv-forecast-hub/tree/ef859811aa36aee6fedfe77a0ecf4ef7e47948a7).
 For current hub information, use the [CDC upstream repository](https://github.com/CDCgov/rsv-forecast-hub).
 The CDC Center for Forecasting and Outbreak Analytics operates the hub.
 See the [documentation index](../README.md) for its attribution contact.
