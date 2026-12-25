@@ -30,7 +30,7 @@ jobs:
           files: |
             model-output/**/*.csv
             model-output/**/*.parquet
-          separator: "\n"
+          separator: ","
 
       - uses: hubverse-org/hubverse-actions/validate-submission@b7728f6be8c554e4a3088b7008b2c172dc2c840d # v2.0.2
         with:
