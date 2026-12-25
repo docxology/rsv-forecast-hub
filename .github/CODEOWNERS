@@ -1,7 +1,7 @@
 
 /.github/** @dylanhmorris @O957 @antoniobgondim @damonbayer
 /hub-config/* @dylanhmorris @O957 @antoniobgondim @damonbayer
-/auxiliary_data/weekly-model-submissions/ @dylanhmorris @O957 @antoniobgondim @damonbayer
+/auxiliary-data/weekly-model-submissions/ @dylanhmorris @O957 @antoniobgondim @damonbayer
 /model-output/RSVHub-baseline/ @dylanhmorris @O957 @antoniobgondim @damonbayer
 /model-output/RSVHub-ensemble/ @dylanhmorris @O957 @antoniobgondim @damonbayer
 /model-metadata/ @dylanhmorris @O957 @antoniobgondim @damonbayer
