@@ -35,7 +35,15 @@ jobs:
       - uses: hubverse-org/hubverse-actions/validate-submission@b7728f6be8c554e4a3088b7008b2c172dc2c840d # v2.0.2
         with:
           summary: true
-          skip_submit_window_check: ${{ steps.model_output_diffs.outputs.all_modified_files == 'RSVHub-ensemble' }}
+          # Repository-owner pull requests may repair historical model-output
+          # files outside their submission window. Relax the window and
+          # file-modification checks for those pull requests while keeping
+          # every content validation enabled.
+          skip_submit_window_check: >-
+            ${{ steps.model_output_diffs.outputs.all_modified_files == 'RSVHub-ensemble' ||
+                (github.event_name == 'pull_request' && github.event.pull_request.author_association == 'OWNER') }}
+          file_modification_check: >-
+            ${{ (github.event_name == 'pull_request' && github.event.pull_request.author_association == 'OWNER') && 'none' || 'error' }}
 
       - name: "Check mandatory hospital-admissions quantiles"
         if: steps.changed_model_output_files.outputs.any_changed == 'true'
