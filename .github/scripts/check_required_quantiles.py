@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import csv
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -83,15 +84,12 @@ def check_file(path: Path) -> list[str]:
 def main() -> int:
     changed = os.environ.get("CHANGED_FILES", "")
     paths = [
-        Path(name.strip())
-        for name in changed.splitlines()
-        if name.strip()
+        Path(name)
+        for name in re.findall(
+            r"[^\s,\\]+\.(?:csv|parquet)", changed, flags=re.IGNORECASE
+        )
     ]
-    paths = [
-        path
-        for path in paths
-        if path.suffix.lower() in {".csv", ".parquet"} and path.exists()
-    ]
+    paths = [path for path in paths if path.exists()]
 
     failures: list[str] = []
     for path in paths:
