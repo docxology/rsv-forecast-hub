@@ -1,0 +1,6 @@
+[project]
+name = "rsv-forecast-hub"
+version = "0.1.0"
+description = "This repository is designed to collect forecast data for the RSV Forecast Hub run by the US CDC. The project collects forecasts for two datasets:"
+requires-python = ">=3.11"
+dependencies = []
