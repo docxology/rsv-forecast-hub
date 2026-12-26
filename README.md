@@ -392,3 +392,7 @@ All comments, messages, pull requests, and other submissions received through CD
 This repository is not a source of government records, but is a copy to increase collaboration and collaborative potential. All government records will be published through the [CDC web site](http://www.cdc.gov).
 
 </details>
+
+## Repository standard
+
+- Cite this repository using [CITATION.cff](CITATION.cff).
