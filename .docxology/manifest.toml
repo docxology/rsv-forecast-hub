@@ -3,6 +3,5 @@ repo_id = "rsv-forecast-hub"
 repo_name = "rsv-forecast-hub"
 owner = ""
 orcid = ""
-hum_lab_project = ""
 tags = []
 license_note = ""
