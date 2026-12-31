@@ -2,16 +2,28 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "name": "rsv-forecast-hub",
-  "description": "This repository is designed to collect forecast data for the RSV Forecast Hub run by the US CDC. The project collects forecasts for two datasets:",
+  "description": "The docxology fork of the RSV Forecast Hub operated by the CDC Center for Forecasting and Outbreak Analytics.",
   "version": "0.1.0",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/docxology/rsv-forecast-hub",
   "author": [
     {
-      "@type": "Person",
-      "givenName": "Daniel Ari",
-      "familyName": "Friedman"
+      "@type": "Organization",
+      "name": "CDC Center for Forecasting and Outbreak Analytics"
     }
   ],
-  "dateCreated": "2026-12-26"
+  "dateCreated": "2026-12-26",
+  "maintainer": [
+    {
+      "@type": "Person",
+      "givenName": "Daniel Ari",
+      "familyName": "Friedman",
+      "@id": "https://orcid.org/0000-0001-6232-9096",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Active Inference Institute"
+      }
+    }
+  ],
+  "isBasedOn": "https://github.com/CDCgov/rsv-forecast-hub"
 }

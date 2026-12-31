@@ -1,8 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it using the metadata below."
-title: "RSV Forecast Hub"
+message: >-
+  This citation describes the docxology fork maintained by Daniel Ari Friedman.
+  Cite the upstream CDC repository for the original hub.
+title: "RSV Forecast Hub (docxology fork)"
 type: software
 authors:
+  - name: "CDC Center for Forecasting and Outbreak Analytics"
+contact:
   - given-names: "Daniel Ari"
     family-names: "Friedman"
     affiliation: "Active Inference Institute"
@@ -12,3 +16,9 @@ url: "https://github.com/docxology/rsv-forecast-hub"
 license: Apache-2.0
 version: "0.1.0"
 date-released: "2026-12-26"
+references:
+  - type: software
+    title: "RSV Forecast Hub"
+    authors:
+      - name: "CDC Center for Forecasting and Outbreak Analytics"
+    repository-code: "https://github.com/CDCgov/rsv-forecast-hub"
