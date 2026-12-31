@@ -23,3 +23,7 @@ eval-output
 !.vscode/settings.json
 
 actionlint
+
+# Python bytecode
+__pycache__/
+*.pyc
